@@ -1,7 +1,7 @@
 # QuarkCloudDrive-patched
 
-[Skill补丁说明](https://github.com/GetLogBy/QuarkCloudDrive-patched#%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-skill-%E8%A1%A5%E4%B8%81%E7%89%88%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E)
-[CLI补丁说明](https://github.com/GetLogBy/QuarkCloudDrive-patched#%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-cli-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+[Skill补丁说明](GetLogBy/QuarkCloudDrive-patched#%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-skill-%E8%A1%A5%E4%B8%81%E7%89%88%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E)
+[CLI补丁说明](GetLogBy/QuarkCloudDrive-patched#%E5%A4%B8%E5%85%8B%E7%BD%91%E7%9B%98-cli-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 
 ## 夸克网盘 Skill 补丁版安装说明
 
