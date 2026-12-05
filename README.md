@@ -1,3 +1,9 @@
+## 夸克网盘 Skill 安装指南
+把下面这段话复制给你的 Agent
+```
+帮我安装 https://github.com/GetLogBy/QuarkCloudDrive-patched
+```
+---
 
 ## 夸克网盘 CLI 使用说明
 
