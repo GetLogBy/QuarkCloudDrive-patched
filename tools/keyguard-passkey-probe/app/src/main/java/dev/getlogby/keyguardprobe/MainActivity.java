@@ -66,9 +66,9 @@ public class MainActivity extends Activity {
         inspect("com.google.android.apps.credentialmanager");
         line("=== GMS ACTION RESOLUTION ===");
         resolve("com.google.android.gms.auth.api.credentials.PICKER");
-        resolve("com.google.android.gms.fido.fido2.privileged.START");
-        resolve("com.google.android.gms.fido.fido2.regular.START");
-        resolve("com.google.android.gms.fido.fido2.firstparty.START");
+        queryServices("com.google.android.gms.fido.fido2.privileged.START");
+        queryServices("com.google.android.gms.fido.fido2.regular.START");
+        queryServices("com.google.android.gms.fido.fido2.firstparty.START");
         line("");
         line("=== NOTES ===");
         line("This app only reads PackageManager metadata and the configured Autofill component.");
@@ -112,6 +112,24 @@ public class MainActivity extends Activity {
             line("ERROR: " + e.getClass().getSimpleName() + ": " + e.getMessage());
         }
         line("");
+    }
+
+    private void queryServices(String action) {
+        Intent intent = new Intent(action);
+        try {
+            java.util.List<android.content.pm.ResolveInfo> list =
+                getPackageManager().queryIntentServices(intent, 0);
+            if (list.isEmpty()) {
+                line(action + " -> (no matching services)");
+            } else {
+                for (android.content.pm.ResolveInfo ri : list) {
+                    ServiceInfo si = ri.serviceInfo;
+                    line(action + " -> " + si.packageName + "/" + si.name);
+                }
+            }
+        } catch (Exception e) {
+            line(action + " -> ERROR " + e.getMessage());
+        }
     }
 
     private void resolve(String action) {
