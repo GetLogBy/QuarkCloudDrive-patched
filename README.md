@@ -2,6 +2,12 @@
 
 > ⚠️ **非官方声明**：本项目是**第三方补丁版，不是夸克官方发布**。原始 Skill 来自 [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical) v1.0.11（Apache-2.0）。夸克网盘相关商标、服务与版权归其权利人所有。详细安装步骤见 [安装说明.md](安装说明.md)。
 
+本仓库的 Skill 位于 `skills/quarkclouddrive/`（与官方仓库结构一致），推荐通过 skills CLI 安装：
+
+```bash
+npx skills add https://github.com/GetLogBy/QuarkCloudDrive-patched/skills --skill quarkclouddrive
+```
+
 把下面这段话复制给你的 Agent
 ```
 帮我安装 https://github.com/GetLogBy/QuarkCloudDrive-patched
@@ -312,3 +318,19 @@ $CLI download resume --help
 - 本项目基于 [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical) v1.0.11（Apache License 2.0）修改。
 - 修改内容与署名见 [NOTICE](NOTICE)，许可证全文见 [LICENSE](LICENSE)。
 - 「夸克」「夸克网盘」等商标归其权利人所有；本项目与夸克官方无隶属、合作或背书关系。
+
+### 十四、仓库结构
+
+```text
+QuarkCloudDrive-patched/
+├── README.md                  # 项目说明
+├── 安装说明.md                # 安装 / 卸载 / 升级指南
+├── LICENSE                    # Apache License 2.0
+├── NOTICE                     # 上游署名与修改声明
+├── quarkclouddrive-1.0.11-patched.zip  # 可手动解压的发布包
+└── skills/
+    └── quarkclouddrive/       # Skill 目录（skills CLI 识别路径）
+        ├── SKILL.md
+        ├── references/
+        └── scripts/
+```
