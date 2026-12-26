@@ -83,7 +83,7 @@ node scripts/quark-drive.cjs organize --query <QUERY>
 ```jsonl
 {"msg":"处理中","data":{"message":"相册整理中","retry":1},"action":"organize","type":"progress"}
 {"msg":"处理中","data":{"message":"相册整理中","retry":2},"action":"organize","type":"progress"}
-{"code":0,"msg":"成功","data":{"task_id":"abc123","finish":1,"target_dir_list":[...],"total_file_count":15,"organize_path":"夸克网盘/整理/旅游照片","checkAllLink":"<整理结果查看地址>"},"action":"organize","type":"result"}
+{"code":0,"msg":"成功","data":{"task_id":"abc123","finish":1,"target_dir_list":[...],"total_file_count":15,"organize_path":"夸克网盘/整理/旅游照片","checkAllLink":"https://pan.quark.cn/open/v1/oauth/agent#/skill-sub-file-list?fid=f1"},"action":"organize","type":"result"}
 ```
 
 **result data 字段**：
@@ -95,7 +95,7 @@ node scripts/quark-drive.cjs organize --query <QUERY>
 | `target_dir_list` | array | 整理后的目标目录列表；保留该字段用于兼容旧版 agent 调用方 |
 | `total_file_count` | number | 整理涉及的文件总数 |
 | `organize_path` | string | 第一个整理目标目录的完整路径（以 `"夸克网盘/"` 为前缀，如 `"夸克网盘/整理/旅游照片"`）。路径解析失败时不返回该字段 |
-| `checkAllLink` | string | **wild 模式特有字段**。整理结果的查看地址（取第一个整理目标）：目标为文件夹时路由到子文件列表页，为文件时路由到落地页。agent 须将其呈现给用户用于点击查看全部整理结果 |
+| `checkAllLink` | string | **wild 模式特有字段**。整理结果的夸克网盘查看地址（取第一个整理目标）：目标为文件夹时路由到子文件列表页，为文件时路由到落地页。agent 须将其呈现给用户用于点击查看全部整理结果 |
 
 > **agent 须知**：整理完成后，agent 必须以**表格**形式展示整理结果，表格列包括：**目标文件夹名称**、**文件数量**、**整理路径**。可从 `result.data` 中提取 `target_dir_list`、`total_file_count` 和 `organize_path` 等信息组织表格，同时用 1-2 句话概括整理情况（如"已将 15 张照片按地点整理到 3 个文件夹"）。**成功完成时整理操作已全部执行（文件副本已拷贝至目标文件夹，原文件保持不动），agent 禁止提示用户"确认"或暗示需要用户确认后才执行。**
 >
