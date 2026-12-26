@@ -1,4 +1,7 @@
 ## 夸克网盘 Skill 安装指南
+
+> ⚠️ **非官方声明**：本项目是**第三方补丁版，不是夸克官方发布**。原始 Skill 来自 [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical) v1.0.11（Apache-2.0）。夸克网盘相关商标、服务与版权归其权利人所有。详细安装步骤见 [安装说明.md](安装说明.md)。
+
 把下面这段话复制给你的 Agent
 ```
 帮我安装 https://github.com/GetLogBy/QuarkCloudDrive-patched
@@ -9,7 +12,7 @@
 
 适用版本：**quarkclouddrive v1.0.11-patched**
 
-本文面向**直接使用命令行**的场景，不依赖任何 AI Agent / Skill。安装步骤见同目录的《安装说明.md》。
+本文面向**直接使用命令行**的场景，不依赖任何 AI Agent / Skill。安装步骤见同目录的 [安装说明.md](安装说明.md)。
 
 下文约定：
 
@@ -56,7 +59,7 @@ $CLI unauthorize          # 仅撤销当前设备授权，保留 CLI
 $CLI logout               # 撤销授权并清除本地配置（卸载脚本内部调用）
 ```
 
-日常解绑用 `unauthorize`；完整卸载请走《安装说明.md》第五节。
+日常解绑用 `unauthorize`；完整卸载请走 [安装说明.md](安装说明.md) 第五节。
 
 ---
 
@@ -279,7 +282,7 @@ for line in sys.stdin:
 | `-h, --help` | 查看该命令帮助 |
 | `-V, --version` | 仅顶层有效，输出版本号 |
 | `--verbose` | 详细日志打到 stderr，不影响 JSON 结果 |
-| `--session-input` / `--session-id` | 兼容保留。补丁版已移除遥测，**可省略** |
+| `--session-input` / `--session-id` | 兼容保留。补丁版已禁用遥测，**可省略** |
 
 任意子命令加 `--help` 可查看最新参数，例如：
 
@@ -293,6 +296,19 @@ $CLI download resume --help
 
 ### 十一、补丁版注意
 
-- `update` 会返回「更新功能已禁用」，属预期，不是故障。升级请按《安装说明.md》第六节手动替换。
+- `update` 会返回「更新功能已禁用」，属预期，不是故障。升级请按 [安装说明.md](安装说明.md) 第六节手动替换。
 - 本 CLI 在任意终端 / cron / 脚本中均可运行，无需处于某个 AI Agent 环境。
 - 运行期间只应连接夸克官方 API（`open-api-drive.quark.cn`、`pan.quark.cn` 等），不应出现 `px.wpk.quark.cn` / `px.effirst.com`。
+
+### 十二、安全与隐私
+
+- 安装脚本 `scripts/install.sh` 仅做本地环境自检，不联网、不下载、不执行远程代码、不请求 sudo。
+- 卸载脚本 `scripts/uninstall.sh` 默认只撤销当前 skill 的授权并清除当前配置；旧版全局目录需显式加 `--purge-legacy` 才会删除。
+- 凭据文件权限为 `0600`，配置目录权限为 `0700`；补丁版已停用追踪 SDK 并移除上报域名。
+- 本仓库是第三方补丁版，**非夸克官方发布**；请遵守夸克网盘服务条款。
+
+### 十三、许可证与署名
+
+- 本项目基于 [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical) v1.0.11（Apache License 2.0）修改。
+- 修改内容与署名见 [NOTICE](NOTICE)，许可证全文见 [LICENSE](LICENSE)。
+- 「夸克」「夸克网盘」等商标归其权利人所有；本项目与夸克官方无隶属、合作或背书关系。

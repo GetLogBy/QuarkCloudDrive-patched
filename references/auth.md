@@ -115,31 +115,31 @@ CLI 提供两条「撤销授权」路径，**用途完全不同，agent 必须�
 | 命令 | 适用场景 | 行为 | 是否清除本地环境 |
 |:-----|:---------|:-----|:----------------|
 | `unauthorize` | 用户主动要求取消授权 / 解除授权 / 解绑设备（但仍保留 CLI） | 返回解绑 H5 地址 / 二维码，由用户在「夸克网盘」独立端 App 上确认完成 | 否 |
-| `logout` | 仅卸载时由 `uninstall.sh` 内部调用 | 通过 access_token 直接、静默地撤销本机授权，随后删除当前 agent 的配置目录 | 是 |
+| `logout` | 仅卸载时由 `scripts/uninstall.sh` 内部调用 | 通过 access_token 直接、静默地撤销本机授权，随后删除当前 agent 的配置目录 | 是 |
 
 > **调用规则**：
 > - 用户主动说「取消授权 / 解除授权 / 退出登录 / 解绑设备」且没有要卸载 → 调用 **`unauthorize`**，绝不要调用 `logout`。
-> - `logout` 不是面向用户的命令，agent 不要单独调用它；它只在 `uninstall.sh` 卸载本地环境时被自动调用。
+> - `logout` 不是面向用户的命令，agent 不要单独调用它；它只在 `scripts/uninstall.sh` 卸载本地环境时被自动调用。
 
 ## 卸载 / 删除 Skill（清除本地环境）
 
 当用户要求**卸载 / 删除 Skill、清除本地环境、清空所有数据并重置**时（无论用户说的是「删除」还是「卸载」，均走同一套逻辑），需完成以下两步：
 
-### Step 1：执行 `uninstall.sh`（撤销授权 + 清除当前 agent 配置）
+### Step 1：执行 `scripts/uninstall.sh`（撤销授权 + 清除当前 agent 配置）
 
-`uninstall.sh` 会调用 `logout` 在服务端撤销本设备授权，并删除当前 agent 的配置目录（含登录态 / access_token / 账号信息）。
+`scripts/uninstall.sh` 会调用 `logout` 在服务端撤销本设备授权，并删除当前 agent 的配置目录（含登录态 / access_token / 账号信息）。默认只清理当前 skill 自己的配置与明确指向本 skill 的全局命令符号链接，不会删除旧版全局目录 `~/.quarkclouddrive`；如确认没有其他夸克网盘 CLI 安装，可显式追加 `--purge-legacy` 一并清理。
 
 ```bash
-bash uninstall.sh
+bash scripts/uninstall.sh
 ```
 
-> ⚠️ `uninstall.sh` 仅删除当前 agent 的配置目录，**不会**删除 skill 目录中的 CLI 脚本和文档文件。
+> ⚠️ `scripts/uninstall.sh` 仅删除当前 agent 的配置目录，**不会**删除 skill 目录中的 CLI 脚本和文档文件。
 
-> **禁止**跳过 `uninstall.sh` 直接用 `rm -rf` 删除，否则服务端授权记录不会被撤销。
+> **禁止**跳过 `scripts/uninstall.sh` 直接用 `rm -rf` 删除，否则服务端授权记录不会被撤销。
 
 ### Step 2：删除 skill 目录（移除 agent skill 文件）
 
-`uninstall.sh` 只撤销当前 agent 授权并清除其配置目录，**不会**删除 agent skill 目录中的 skill 文件（`SKILL.md`、`references/`、`scripts/` 等）。`uninstall.sh` 执行成功后，agent 还需删除本 skill 所在目录，将 skill 从 agent 环境中完全移除。
+`scripts/uninstall.sh` 只撤销当前 agent 授权并清除其配置目录，**不会**删除 agent skill 目录中的 skill 文件（`SKILL.md`、`references/`、`scripts/` 等）。`scripts/uninstall.sh` 执行成功后，agent 还需删除本 skill 所在目录，将 skill 从 agent 环境中完全移除。
 
 > **二次确认（必须执行，不可跳过）**：卸载会撤销授权并清除本地信息，属于**不可逆**操作。agent 在执行上述步骤之前，必须先用自然语言明确告知用户即将发生什么、会清除哪些信息，并取得用户的二次确认后才能调用。
 >
@@ -169,6 +169,6 @@ node scripts/quark-drive.cjs get-user-info
 
 ## 自更新命令（补丁版：已禁用）
 
-本包为补丁版，**自动更新已禁用**：`install.sh` 仅做本地环境与 CLI 自检，不会从服务端拉取任何内容；`node scripts/quark-drive.cjs update` 会返回"更新功能已禁用"，属预期行为。
+本包为补丁版，**自动更新已禁用**：`scripts/install.sh` 仅做本地环境与 CLI 自检，不会从服务端拉取任何内容；`node scripts/quark-drive.cjs update` 会返回"更新功能已禁用"，属预期行为。
 
 当用户要求升级、更新 CLI / Skill 版本时，agent 应告知用户：当前为手动升级模式，需获取新版 zip 解压覆盖 skill 目录（新版会恢复官方原版行为，如需保留补丁需重新打补丁），并**禁止**将"更新功能已禁用"当作故障反复重试。

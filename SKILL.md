@@ -1,17 +1,19 @@
 ---
-name: QuarkCloudDrive
-description: 夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（支持断点续传）、文件分享与转存、网盘文件搜索、相册整理、AI助手（文件总结与知识问答，支持万级文件）。当用户需要操作夸克网盘文件或进行身份验证时使用。
+name: quarkclouddrive
+version: 1.0.11
+description: 夸克网盘第三方补丁版 Skill（非官方，基于官方 v1.0.11，Apache-2.0），用于文件上传/下载（支持断点续传）、文件分享与转存、网盘文件搜索、相册整理、AI助手（文件总结与知识问答，支持万级文件）。当用户需要操作夸克网盘文件或进行身份验证时使用。
+license: Apache-2.0
 ---
 
-# Quark Drive 官方 Skill
+# Quark Drive 补丁版 Skill（非官方）
 
 夸克网盘命令行工具，通过夸克开放平台 API 操作网盘。
 
-> **本包为补丁版（v1.0.11-patched）**，与官方原版的行为差异：
-> 1. 遥测已移除（不会连接 px.wpk.quark.cn / px.effirst.com）
+> **本包为第三方补丁版（v1.0.11-patched，非夸克官方发布）**，基于官方开源仓库 [quark-clouddrive/quarkclouddrive_offical](https://github.com/quark-clouddrive/quarkclouddrive_offical) v1.0.11（Apache-2.0）修改。与官方原版的行为差异：
+> 1. 遥测上报已禁用（追踪 SDK 已停用，上报域名已从运行时移除，不会连接 px.wpk.quark.cn / px.effirst.com）
 > 2. 自动更新已禁用（`update` 命令返回"更新功能已禁用"属预期，不是故障；升级请手动替换新版 zip）
 > 3. Agent 环境检测已解除（任何环境可运行，配置环境固定为 `claudecode`）
-> 4. 凭据与运行数据统一存放于 skill 目录内 `.data/<环境>/`（旧位置凭据首次运行自动迁移）
+> 4. 凭据与运行数据优先存放于 skill 目录内 `.data/<环境>/`（旧位置凭据首次运行自动迁移；若 skill 目录不可写则回退到当前目录 `.quarkclouddrive/<环境>/`），凭据文件权限收紧为 `0600`
 
 > 夸克网盘独立端下载地址：https://pan.quark.cn
 
@@ -23,14 +25,14 @@ description: 夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（
 bash scripts/install.sh
 ```
 
-`scripts/install.sh` 会自动完成以下操作：
+`scripts/install.sh` 会完成以下本地检查（**不联网、不下载、不执行远程代码、不请求 sudo**）：
 1. 检测运行环境（macOS / Linux / Windows）
-2. 检测 Node.js >= 16，不满足则自动安装
-3. 本地自检验证安装结果（补丁版已禁用远程下载，仅检查本地环境与 CLI 可用性）
+2. 检测 Node.js >= 16，不满足则提示手动安装
+3. 本地自检验证 CLI 可用性
 
 > **安装目录约定**：本 skill 应安装在 agent 的全局 skills 目录下，确保在所有项目中均可使用。请勿安装到项目级目录或临时目录，否则 skill 仅对单个项目生效或随项目清理而丢失。
 
-安装完成后可通过 `node scripts/quark-drive.cjs --help` 验证。如需卸载/删除，需执行两步：先运行 `bash scripts/uninstall.sh`（撤销授权 + 清除 CLI），再删除 skill 目录（移除 agent skill 文件）。**卸载属不可逆操作，agent 调用前必须二次确认，详见 [references/auth.md](references/auth.md)。**
+安装完成后可通过 `node scripts/quark-drive.cjs --help` 验证。如需卸载/删除，需执行两步：先运行 `bash scripts/uninstall.sh`（撤销授权 + 清除当前 skill 配置），再删除 skill 目录（移除 agent skill 文件）。默认不会删除旧版全局目录；如确认无其他安装，可显式加 `--purge-legacy`。**卸载属不可逆操作，agent 调用前必须二次确认，详见 [references/auth.md](references/auth.md)。**
 
 ### 升级 / 更新 skill（补丁版行为，必须遵守）
 
@@ -48,6 +50,21 @@ bash scripts/install.sh
 > 👋 你好！绑定夸克网盘后，对话文件随时归档，公开资料直接存网盘，网盘照片随心整理。
 > 若没有夸克网盘账号，下载夸克网盘 APP 并注册，立得 10GB 免费空间。📲 官网下载：https://pan.quark.cn
 >
+> 绑定后我能做这些事：
+> 💾 你在 AI 里的对话和重要文件，直接存网盘
+> ● 「规划的国庆三亚 5 日游行程，存到网盘里」
+> ● 「每天定时生成美股分析，总结好后存进网盘」
+> 🔍 你网盘里的文件，随时能找出来用
+> ● 「找到我和妈妈在西湖边的合照，帮我做成母亲节贺卡」
+> ● 「找出我存的装修报价单，和最新这份做成对比表」
+> 📚 公开资料随手存，AI 搭好知识库随时问
+> ● 「帮我找几篇 AI 产品经理面经存到网盘」
+> ● 「根据网盘里的基金入门书，月入 1 万怎么分配定投？」
+> 📷 网盘照片随心整理，AI 帮你挑
+> ● 「网盘里所有带猫的照片整理到一起」
+> ● 「去年日本旅行的照片，按东京大阪京都整理一下」
+> 注：智能搜索、相册整理、知识库问答为 AI 高级功能，当前仅开放 5000 体验名额，先到先得！
+>
 > 👆 请回复「授权」绑定夸克网盘，绑定后即可使用以上功能。
 > ```
 
@@ -59,7 +76,7 @@ node scripts/quark-drive.cjs <command> [options]
 
 ## 所有命令公共参数（补丁版：可选）
 
-`--session-input` 和 `--session-id` 为兼容保留的公共参数。**补丁版已移除其唯一用途（服务质量追踪/遥测）**：传入与否均不影响命令执行与结果，agent 可直接省略这两个参数；若传入也不产生任何副作用。
+`--session-input` 和 `--session-id` 为兼容保留的公共参数。**补丁版已禁用其唯一用途（服务质量追踪/遥测）**：传入与否均不影响命令执行与结果，agent 可直接省略这两个参数；若传入也不产生任何副作用。
 
 ```bash
 node scripts/quark-drive.cjs <command> [命令参数]
@@ -92,8 +109,8 @@ bash scripts/install.sh
 7. **AI 助手用于内容理解**：文件分析/总结/提问必须用 AI 助手：先 search 获取 FID 再调用 summary 或 qa。（详见 [AI 助手](#ai-助手)）
 8. **目录参数禁止自动填充**：upload 的 `--parent-fid` 和 saveas 的 `--to-pdir-fid` 均为选填，用户未指定目录时禁止自行补充任何目录参数。（详见 [重要约束：目录参数禁止自动填充](#重要约束目录参数禁止自动填充)）
 9. **file-organize 适用范围**：file-organize 仅支持个人图片和视频类文件的整理，不支持考研、考公、四六级等文档和资料类整理，也不支持用户明确有"移动"需求的任务；file-organize 禁止前置调用 search。（详见 [相册整理](#相册整理)）
-10. **公共参数 --session-input / --session-id（补丁版可选）**：这两个参数原用于服务质量追踪（遥测），补丁版已移除遥测，传入与否均不影响命令执行，agent 可省略；传入亦无副作用。（详见 [所有命令公共参数](#所有命令公共参数补丁版可选)）
-13. **search 的 `--stdout-only` 参数使用场景**：搜索仅作为中间步骤获取文件 FID 时（如 AI 助手 summary/qa 前获取目标文件），**必须**传入 `--stdout-only`，搜索结果不向用户展示；搜索结果需要直接展示给用户时，**禁止**传入 `--stdout-only`。简记：展示给用户 → 不传，中间步骤 → 必传。（详见 [文件检索](#文件检索)）
+10. **公共参数 --session-input / --session-id（补丁版可选）**：这两个参数原用于服务质量追踪（遥测），补丁版已禁用遥测，传入与否均不影响命令执行，agent 可省略；传入亦无副作用。（详见 [所有命令公共参数](#所有命令公共参数补丁版可选)）
+11. **search 的 `--stdout-only` 参数使用场景**：搜索仅作为中间步骤获取文件 FID 时（如 AI 助手 summary/qa 前获取目标文件），**必须**传入 `--stdout-only`，搜索结果不向用户展示；搜索结果需要直接展示给用户时，**禁止**传入 `--stdout-only`。简记：展示给用户 → 不传，中间步骤 → 必传。（详见 [文件检索](#文件检索)）
 ## 功能域
 
 ### 转存分享链接
@@ -189,7 +206,7 @@ bash scripts/uninstall.sh
 
 ### Step 2：删除 skill 目录（移除 agent skill 文件）
 
-`scripts/uninstall.sh` 只清除 CLI 安装目录，**不会**删除 agent skill 目录中的 skill 文件。`scripts/uninstall.sh` 执行成功后，agent 还需删除本 skill 所在目录（即 `SKILL.md`、`references/`、`scripts/` 所在目录），将 skill 从 agent 环境中完全移除。
+`scripts/uninstall.sh` 只清除当前 skill 的授权与配置目录，**不会**删除 agent skill 目录中的 skill 文件。`scripts/uninstall.sh` 执行成功后，agent 还需删除本 skill 所在目录（即 `SKILL.md`、`references/`、`scripts/` 所在目录），将 skill 从 agent 环境中完全移除。
 
 卸载属不可逆操作，agent 调用前**必须**向用户二次确认，详见 [references/auth.md](references/auth.md)。
 

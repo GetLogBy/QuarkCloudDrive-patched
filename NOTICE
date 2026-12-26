@@ -1,0 +1,22 @@
+QuarkCloudDrive-patched
+Copyright (c) 2026 GetLogBy (modifications)
+
+This repository is an unofficial patched distribution based on:
+
+  QuarkCloudDrive official Skill
+  https://github.com/quark-clouddrive/quarkclouddrive_offical
+  version 1.0.11
+  Original work copyright its respective authors
+  Licensed under the Apache License, Version 2.0
+
+The original skill documentation, scripts and runtime bundle remain subject to
+their original licenses and terms. Modifications made by GetLogBy include:
+
+  - Disabled telemetry/analytics reporting and auto-update checks
+  - Removed Agent environment detection
+  - Stored credentials under the skill directory (.data/<env>)
+  - Hardened install/uninstall scripts and credential file permissions
+  - Documentation updates (non-official disclaimer, attribution, install guide)
+
+"夸克"、"夸克网盘" and related marks are trademarks of their respective owners.
+This project is not affiliated with, sponsored by, or endorsed by Quark.

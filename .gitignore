@@ -1,0 +1,13 @@
+# 运行期数据与凭据
+.data/
+.quarkclouddrive/
+.quark-drive/
+
+# 下载与临时文件
+downloads/
+temp/
+*.tmp
+
+# 系统与依赖
+.DS_Store
+node_modules/
